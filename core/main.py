@@ -27,9 +27,8 @@ def show_all_costs():
 
 @app.get("/costs/{cost_id}",status_code=status.HTTP_200_OK,response_model=CostResponseSchemas)
 def show_cost(cost_id:int):
-    for cost in expenses:
-        if cost == cost_id: 
-            return expenses[cost_id]
+    if cost_id in expenses:
+        return expenses[cost_id]
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="id not found")
 
 @app.put("/costs/{cost_id}",status_code=status.HTTP_200_OK,response_model=CostResponseSchemas)

@@ -1,18 +1,17 @@
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
 from typing import Optional
 
 class BaseCostSchemas(BaseModel):
-    pass
+    amount:float = Field(gt=0)
+    description:str = Field(min_length=1)
 
 class CostCreateSchemas(BaseCostSchemas):
-    amount:float
-    description:str
+    pass
 
-class CostUpdateSchemas(BaseCostSchemas):
-    amount:Optional[float]=None
-    description:Optional[str]=None
+class CostUpdateSchemas(BaseModel):
+    amount: Optional[float] = Field(default=None, gt=0)
+    description: Optional[str] = Field(default=None, min_length=1)
 
 class CostResponseSchemas(BaseCostSchemas):
-    id : int
-    amount:float
-    description:str
+    id : int 
+    
